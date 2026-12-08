@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T3 Code Mastery Studio — v0.1.14 Interactive Guide (HU / EN / 中文)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="tl">
+        <button id="menuBtn" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="logo">T3</div>
+          <div>
+            <div class="b-title" id="bTitle">T3 Code Mastery Studio</div>
+            <div class="b-sub" id="bSub">v0.1.14 · Mentális modell, példák, laborok · HU / EN / 中文</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tc">
+        <input id="searchBox" class="search" type="search" autocomplete="off" placeholder="Keresés (worktree, /side, delegate_task, t3.json, Tailscale...)"/>
+      </div>
+
+      <div class="tr">
+        <div class="lang-sw" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="hu">HU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button id="themeBtn" class="icon-btn" title="Theme">☀</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="nav-grp">
+          <div class="nav-hd" id="hdCore">Áttekintés & Laborok</div>
+          <button class="nav-btn active" data-view="mental"><span>🧠</span><span data-i18n="nav_mental">Mentális Modell (6 Réteg)</span></button>
+          <button class="nav-btn" data-view="modules"><span>📘</span><span data-i18n="nav_modules">10 Modul & Példák</span></button>
+          <button class="nav-btn" data-view="playbooks"><span>⚡</span><span data-i18n="nav_playbooks">5 Éles Playbook</span></button>
+          <button class="nav-btn" data-view="labs"><span>🛠</span><span data-i18n="nav_labs">Döntési Labor & t3.json</span></button>
+          <button class="nav-btn" data-view="cheats"><span>⌨</span><span data-i18n="nav_cheats">Puskák (Billentyűk & CLI)</span></button>
+          <button class="nav-btn" data-view="quiz"><span>🎯</span><span data-i18n="nav_quiz">10 Gyakorlat & 15 Kvíz</span></button>
+        </div>
+
+        <div class="nav-grp">
+          <div class="nav-hd" id="hdMods">10 Tanulási Modul</div>
+          <nav id="modNav" class="mod-nav"></nav>
+        </div>
+
+        <div class="side-foot">
+          <div class="prog-wrap">
+            <div class="prog-row"><span id="progLbl">Haladás</span><span id="progVal">0%</span></div>
+            <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/t3_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
