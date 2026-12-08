@@ -1,48 +1,52 @@
+/* Refero (Modal + Sourcegraph) × Figma Mode 1: T3 Code Mastery */
 :root {
-  --bg: #080d18;
-  --bg-grad: radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
-             radial-gradient(circle at 14% 22%, rgba(245, 158, 11, 0.10), transparent 34%), #080d18;
-  --surface: #0f172a;
-  --card: #151f35;
-  --card2: #1c2944;
-  --border: rgba(148, 163, 184, 0.22);
+  --bg: #070b0e;
+  --bg-grad: radial-gradient(circle at 86% 6%, rgba(56, 189, 248, 0.10), transparent 38%),
+             radial-gradient(circle at 12% 24%, rgba(74, 222, 128, 0.07), transparent 34%), #070b0e;
+  --surface: #0d1318;
+  --card: #101820;
+  --card2: #141d25;
+  --border: #24313e;
+  --border-strong: rgba(56, 189, 248, 0.42);
   --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-soft: rgba(56, 189, 248, 0.12);
   --gold: #f59e0b;
-  --gold-soft: rgba(245, 158, 11, 0.14);
-  --green: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.14);
+  --gold-soft: rgba(245, 158, 11, 0.13);
+  --green: #4ade80;
+  --green-soft: rgba(74, 222, 128, 0.13);
   --rose: #fb7185;
-  --rose-soft: rgba(251, 113, 133, 0.14);
+  --rose-soft: rgba(251, 113, 133, 0.13);
   --violet: #a78bfa;
-  --violet-soft: rgba(167, 139, 250, 0.15);
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --code-bg: #0a101f;
-  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --text: #edf2f7;
+  --muted: #8b9cad;
+  --code-bg: #05080b;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html[data-theme="light"] {
-  --bg: #f8fafc;
-  --bg-grad: radial-gradient(circle at 82% 8%, rgba(2, 132, 199, 0.08), transparent 36%), #f8fafc;
-  --surface: #ffffff;
+  --bg: #f3f5f3;
+  --bg-grad: radial-gradient(circle at 86% 6%, rgba(2, 132, 199, 0.06), transparent 36%), #f3f5f3;
+  --surface: #fafbfa;
   --card: #ffffff;
-  --card2: #f1f5f9;
+  --card2: #ecefe9;
   --border: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(2, 132, 199, 0.40);
   --accent: #0284c7;
   --accent-soft: rgba(2, 132, 199, 0.10);
-  --gold: #d97706;
-  --gold-soft: rgba(217, 119, 6, 0.11);
-  --green: #059669;
-  --green-soft: rgba(5, 150, 105, 0.11);
-  --rose: #e11d48;
-  --rose-soft: rgba(225, 29, 72, 0.10);
-  --violet: #7c3aed;
-  --violet-soft: rgba(124, 58, 237, 0.11);
+  --gold: #c27803;
+  --gold-soft: rgba(194, 120, 3, 0.10);
+  --green: #15803d;
+  --green-soft: rgba(21, 128, 61, 0.10);
+  --rose: #be123c;
+  --rose-soft: rgba(190, 18, 60, 0.10);
+  --violet: #6d28d9;
+  --violet-soft: rgba(109, 40, 217, 0.10);
   --text: #0f172a;
-  --muted: #475569;
-  --code-bg: #0f172a;
-  --shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  --muted: #4b5563;
+  --code-bg: #0c1219;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
 }
 
 * { box-sizing: border-box; }
@@ -263,4 +267,44 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: 12.2px; }
   }
   .sidebar.open { transform: translateX(0); }
   .main { padding: 18px 14px 64px; }
+}
+
+/* === Refero + Figma Polish Layer === */
+.read-progress {
+  position: fixed; top: 0; left: 0; height: 2.5px; width: 0%; z-index: 95;
+  background: linear-gradient(90deg, var(--accent), var(--green));
+  transition: width 80ms linear; pointer-events: none;
+}
+.hero {
+  border-radius: 14px; border: 1px solid var(--border);
+  background-image: linear-gradient(to right, rgba(148,163,184,0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(148,163,184,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero h1 { letter-spacing: -0.028em; text-wrap: balance; }
+.card { border-radius: 12px; transition: border-color 150ms var(--ease), transform 150ms var(--ease); }
+.btn { border-radius: 8px; transition: background 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease); }
+.btn:hover { transform: translateY(-1px); }
+.prog-row, .mm-num, td { font-variant-numeric: tabular-nums; }
+.tc { position: relative; }
+.search-kbd {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  font-size: 10.5px; padding: 1px 6px; border-radius: 5px; opacity: 0.72; pointer-events: none;
+}
+.back-top-btn {
+  position: fixed; right: 20px; bottom: 20px; z-index: 70;
+  width: 38px; height: 38px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  cursor: pointer; font-size: 16px; font-weight: 800; box-shadow: var(--shadow);
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity 160ms var(--ease), transform 160ms var(--ease), border-color 150ms var(--ease);
+}
+.back-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-top-btn:hover { border-color: var(--accent); color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }

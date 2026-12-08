@@ -666,5 +666,43 @@
     save(); render(); window.scrollTo(0, 0);
   });
 
+  // Refero + Figma UX enhancements: reading progress bar, Cmd+K / '/' search shortcut, Esc close, Back-to-Top
+  const progEl = document.createElement("div");
+  progEl.className = "read-progress";
+  document.body.prepend(progEl);
+
+  const tc = document.querySelector(".tc");
+  if (tc && !tc.querySelector(".search-kbd")) {
+    const k = document.createElement("kbd");
+    k.className = "search-kbd";
+    k.textContent = "⌘K";
+    tc.appendChild(k);
+  }
+
+  const topBtn = document.createElement("button");
+  topBtn.className = "back-top-btn";
+  topBtn.type = "button";
+  topBtn.setAttribute("aria-label", "Back to top");
+  topBtn.textContent = "↑";
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(topBtn);
+
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progEl.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
+    topBtn.classList.toggle("show", window.scrollY > 360);
+  }, { passive: true });
+
+  document.addEventListener("keydown", (e) => {
+    const sb = document.getElementById("searchBox");
+    const tag = (document.activeElement?.tagName || "").toLowerCase();
+    if (((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") || (e.key === "/" && tag !== "input" && tag !== "textarea")) {
+      if (sb) { e.preventDefault(); sb.focus(); sb.select(); }
+    } else if (e.key === "Escape") {
+      document.getElementById("sidebar")?.classList.remove("open");
+      if (document.activeElement === sb) { sb.value = ""; sb.blur(); render(); }
+    }
+  });
+
   render();
 })();
